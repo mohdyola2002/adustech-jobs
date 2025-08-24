@@ -1,9 +1,10 @@
 from django.contrib import admin
-# Import the Job model
-from .models import Job
+from .models import Job, Department, Student, Application, Contract
 
 # Register your models here.
 
-# Register the Job model with the admin site
-# This allows the Job model to be managed through the Django admin interface.
 admin.site.register(Job)
+admin.site.register(Department)
+admin.site.register(Student)
+admin.site.register(Application)
+admin.site.register(Contract)
