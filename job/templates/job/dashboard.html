@@ -53,7 +53,7 @@
                 <nav class="nav flex-column">
                     <a class="nav-link active" href="#"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
                     <a class="nav-link" href="#"><i class="bi bi-briefcase me-2"></i>Job Applications</a>
-                    <a class="nav-link" href="#"><i class="bi bi-search me-2"></i>Browse Jobs</a>
+                    <a class="nav-link" href="{% url 'browse_jobs' %}"><i class="bi bi-search me-2"></i>Browse Jobs</a>
                     <a class="nav-link" href="#"><i class="bi bi-person me-2"></i>Profile</a>
                     <a class="nav-link" href="#"><i class="bi bi-clock-history me-2"></i>Work History</a>
                     <a class="nav-link" href="#"><i class="bi bi-gear me-2"></i>Settings</a>
@@ -84,57 +84,42 @@
                         <p class="text-muted mb-0">Here's your campus job portal overview</p>
                     </div>
                     <div>
-                        <button class="btn btn-primary">
+                        <a class="btn btn-primary" href="{% url 'browse_jobs' %}">
                             <i class="bi bi-plus-lg me-2"></i>Apply for Job
-                        </button>
-                    </div>
-                </div>
-                
-                <!-- Welcome Card -->
-                <div class="card welcome-card card-custom mb-4">
-                    <div class="card-body">
-                        <div class="row align-items-center">
-                            <div class="col-md-8">
-                                <h5><i class="bi bi-star me-2 text-warning"></i>Getting Started</h5>
-                                <p class="mb-0">Complete your profile to start applying for on-campus jobs. Make sure to add your availability and preferences.</p>
-                            </div>
-                            <div class="col-md-4 text-end">
-                                <button class="btn btn-primary">Complete Profile</button>
-                            </div>
-                        </div>
+                        </a>
                     </div>
                 </div>
                 
                 <!-- Statistics Cards -->
                 <div class="row mb-4">
-                    <div class="col-md-3 mb-3">
+                    <div class="col-md-4 mb-3">
                         <div class="card stat-card card-custom">
                             <div class="card-body text-center">
                                 <i class="bi bi-file-earmark-text" style="font-size: 2rem;"></i>
-                                <h3 class="mt-2">0</h3>
+                                <h3 class="mt-2">{{ applications_count }}</h3>
                                 <p class="mb-0">Applications</p>
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-3 mb-3">
+                    <div class="col-md-4 mb-3">
                         <div class="card card-custom">
                             <div class="card-body text-center">
                                 <i class="bi bi-briefcase text-primary" style="font-size: 2rem;"></i>
-                                <h3 class="mt-2 text-primary">15</h3>
+                                <h3 class="mt-2 text-primary">{{ jobs_count }}</h3>
                                 <p class="mb-0 text-muted">Available Jobs</p>
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-3 mb-3">
+                    <div class="col-md-4 mb-3">
                         <div class="card card-custom">
                             <div class="card-body text-center">
-                                <i class="bi bi-clock text-success" style="font-size: 2rem;"></i>
-                                <h3 class="mt-2 text-success">0</h3>
-                                <p class="mb-0 text-muted">Hours Worked</p>
+                                <i class="bi bi-briefcase text-success" style="font-size: 2rem;"></i>
+                                <h3 class="mt-2 text-success">{{ accepted_jobs_count }}</h3>
+                                <p class="mb-0 text-muted">Accepted Jobs</p>
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-3 mb-3">
+                    <!-- <div class="col-md-3 mb-3">
                         <div class="card card-custom">
                             <div class="card-body text-center">
                                 <i class="bi bi-cash text-warning" style="font-size: 2rem;"></i>
@@ -142,7 +127,7 @@
                                 <p class="mb-0 text-muted">Earnings</p>
                             </div>
                         </div>
-                    </div>
+                    </div> -->
                 </div>
                 
                 <!-- Recent Jobs -->
@@ -153,39 +138,33 @@
                                 <h5 class="mb-0"><i class="bi bi-briefcase me-2"></i>Available Campus Jobs</h5>
                             </div>
                             <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
-                                    <div>
-                                        <h6 class="mb-1">Library Assistant</h6>
-                                        <p class="text-muted mb-1">University Library</p>
-                                        <small class="text-primary">2-3 hours daily • ₦15,000/month</small>
+                                {% if available_jobs %}
+                                    {% for job in available_jobs %}
+                                        <div class="d-flex justify-content-between align-items-center {% if not forloop.last %}border-bottom pb-3 mb-3{% endif %}">
+                                            <div>
+                                                <h6 class="mb-1">{{ job.title }}</h6>
+                                                <p class="text-muted mb-1">{{ job.department.name }}</p>
+                                                <small class="text-primary">{{ job.description }}</small>
+                                            </div>
+                                            <a href="{% url 'apply_job' job.id %}" class="btn btn-outline-primary btn-sm">Apply</a>
+                                        </div>
+                                    {% endfor %}
+                                {% else %}
+                                    <div class="text-center text-muted py-4">
+                                        <i class="bi bi-briefcase" style="font-size: 3rem; opacity: 0.3;"></i>
+                                        <p class="mt-3">No jobs available</p>
+                                        <small>New job opportunities will appear here when posted</small>
                                     </div>
-                                    <button class="btn btn-outline-primary btn-sm">Apply</button>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
-                                    <div>
-                                        <h6 class="mb-1">IT Support Assistant</h6>
-                                        <p class="text-muted mb-1">Computer Center</p>
-                                        <small class="text-primary">2-3 hours daily • ₦18,000/month</small>
-                                    </div>
-                                    <button class="btn btn-outline-primary btn-sm">Apply</button>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <div>
-                                        <h6 class="mb-1">Administrative Assistant</h6>
-                                        <p class="text-muted mb-1">Student Affairs</p>
-                                        <small class="text-primary">1-2 hours daily • ₦12,000/month</small>
-                                    </div>
-                                    <button class="btn btn-outline-primary btn-sm">Apply</button>
-                                </div>
+                                {% endif %}
                                 <div class="text-center mt-3">
-                                    <a href="#" class="btn btn-primary">View All Jobs</a>
+                                    <a href="{% url 'browse_jobs' %}" class="btn btn-primary">View All Jobs</a>
                                 </div>
                             </div>
                         </div>
                     </div>
                     
                     <div class="col-md-4">
-                        <div class="card card-custom">
+                        <!-- <div class="card card-custom">
                             <div class="card-header bg-white">
                                 <h6 class="mb-0"><i class="bi bi-bell me-2"></i>Recent Activity</h6>
                             </div>
@@ -196,16 +175,16 @@
                                     <small>Your job applications and updates will appear here</small>
                                 </div>
                             </div>
-                        </div>
+                        </div> -->
                         
-                        <div class="card card-custom mt-3">
+                        <div class="card card-custom">
                             <div class="card-header bg-white">
                                 <h6 class="mb-0"><i class="bi bi-info-circle me-2"></i>Quick Tips</h6>
                             </div>
                             <div class="card-body">
                                 <small class="text-muted">
                                     <p><strong>💡 Tip:</strong> Complete your profile to get better job matches.</p>
-                                    <p><strong>📅 Tip:</strong> Check your schedule regularly for new opportunities.</p>
+                                    <p><strong>📅 Tip:</strong> Check your dashboard regularly for new opportunities.</p>
                                     <p><strong>⭐ Tip:</strong> Apply early for popular positions.</p>
                                 </small>
                             </div>
