@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Jobs - ADUSTECH Campus Jobs</title>
+    {% load static %}
+    <link href="{% static 'job/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'job/css/bootstrap-icons.css' %}" rel="stylesheet">
+    <style>
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .main-content {
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+        .card-custom {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+        .nav-link {
+            color: rgba(255,255,255,0.8);
+        }
+        .nav-link:hover, .nav-link.active {
+            color: white;
+            background-color: rgba(255,255,255,0.1);
+        }
+        .search-section {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .job-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .job-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .job-title {
+            color: #333;
+            font-weight: 600;
+        }
+        .job-department {
+            color: #667eea;
+            font-weight: 500;
+        }
+        .job-description {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .job-meta {
+            font-size: 0.8rem;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 sidebar p-3">
+                <div class="text-center mb-4">
+                    <i class="bi bi-building" style="font-size: 2rem;"></i>
+                    <h5 class="mt-2">ADUSTECH Jobs</h5>
+                    <small>Campus Portal</small>
+                </div>
+                
+                <nav class="nav flex-column">
+                    <a class="nav-link" href="{% url 'dashboard' %}"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+                    <a class="nav-link" href="#"><i class="bi bi-briefcase me-2"></i>Job Applications</a>
+                    <a class="nav-link active" href="{% url 'browse_jobs' %}"><i class="bi bi-search me-2"></i>Browse Jobs</a>
+                    <a class="nav-link" href="#"><i class="bi bi-person me-2"></i>Profile</a>
+                    <a class="nav-link" href="#"><i class="bi bi-clock-history me-2"></i>Work History</a>
+                    <a class="nav-link" href="#"><i class="bi bi-gear me-2"></i>Settings</a>
+                </nav>
+                
+                <div class="mt-auto pt-4">
+                    <div class="card bg-transparent border-light">
+                        <div class="card-body text-center">
+                            <i class="bi bi-person-circle" style="font-size: 2rem;"></i>
+                            <h6 class="mt-2">{{ user.first_name }} {{ user.last_name }}</h6>
+                            <small>{{ user.email }}</small>
+                            <div class="mt-3">
+                                <a href="{% url 'logout' %}" class="btn btn-outline-light btn-sm">
+                                    <i class="bi bi-box-arrow-right me-1"></i>Logout
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10 main-content p-4">
+                <!-- Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2>Browse Campus Jobs</h2>
+                        <p class="text-muted mb-0">Find and apply for available on-campus positions</p>
+                    </div>
+                </div>
+
+                <!-- Search and Filter Section -->
+                <div class="search-section p-4 mb-4">
+                    <form method="GET" class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                <input type="text" class="form-control" name="search" value="{{ search_query }}" placeholder="Search by job title...">
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <select class="form-select" name="department">
+                                <option value="">All Departments</option>
+                                {% for department in departments %}
+                                    <option value="{{ department.id }}" {% if department.id|stringformat:"s" == department_filter %}selected{% endif %}>
+                                        {{ department.name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="bi bi-funnel me-1"></i>Filter
+                            </button>
+                        </div>
+                    </form>
+                    
+                    {% if search_query or department_filter %}
+                        <div class="mt-3">
+                            <small class="text-muted">
+                                Showing results
+                                {% if search_query %}for "{{ search_query }}"{% endif %}
+                                {% if department_filter %}in selected department{% endif %}
+                            </small>
+                            <a href="{% url 'browse_jobs' %}" class="btn btn-link btn-sm p-0 ms-2">Clear filters</a>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Jobs List -->
+                <div class="row">
+                    {% if jobs %}
+                        {% for job in jobs %}
+                            <div class="col-lg-6 mb-4">
+                                <div class="job-card p-4 h-100">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <div class="flex-grow-1">
+                                            <h5 class="job-title mb-2">{{ job.title }}</h5>
+                                            <p class="job-department mb-1">
+                                                <i class="bi bi-building me-1"></i>{{ job.department.name }}
+                                            </p>
+                                        </div>
+                                        <a href="{% url 'apply_job' job.id %}" class="btn btn-outline-primary btn-sm">
+                                            <i class="bi bi-plus-lg me-1"></i>Apply
+                                        </a>
+                                    </div>
+                                    
+                                    <div class="job-description mb-3">
+                                        <p class="mb-2">{{ job.description|truncatewords:20 }}</p>
+                                    </div>
+                                    
+                                    <div class="job-meta d-flex justify-content-between align-items-center">
+                                        <small class="text-muted">
+                                            <i class="bi bi-calendar me-1"></i>Posted: {{ job.posted_at|date:"M d, Y" }}
+                                        </small>
+                                        <small class="text-muted">
+                                            <i class="bi bi-clock me-1"></i>Deadline: {{ job.deadline|date:"M d, Y" }}
+                                        </small>
+                                    </div>
+                                    
+                                    <!-- Shift Information -->
+                                    {% if job.morning_shift or job.afternoon_shift or job.evening_shift or job.night_shift %}
+                                        <div class="mt-3">
+                                            <small class="text-muted d-block mb-1">Available Shifts:</small>
+                                            <div class="d-flex flex-wrap gap-1">
+                                                {% if job.morning_shift %}
+                                                    <span class="badge bg-light text-dark">Morning</span>
+                                                {% endif %}
+                                                {% if job.afternoon_shift %}
+                                                    <span class="badge bg-light text-dark">Afternoon</span>
+                                                {% endif %}
+                                                {% if job.evening_shift %}
+                                                    <span class="badge bg-light text-dark">Evening</span>
+                                                {% endif %}
+                                                {% if job.night_shift %}
+                                                    <span class="badge bg-light text-dark">Night</span>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="col-12">
+                            <div class="text-center py-5">
+                                <i class="bi bi-search" style="font-size: 4rem; opacity: 0.3; color: #667eea;"></i>
+                                <h4 class="mt-3 text-muted">No jobs found</h4>
+                                {% if search_query or department_filter %}
+                                    <p class="text-muted">Try adjusting your search criteria or <a href="{% url 'browse_jobs' %}">view all jobs</a></p>
+                                {% else %}
+                                    <p class="text-muted">There are currently no available job positions. Check back later for new opportunities!</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Pagination (if needed in future) -->
+                <div class="text-center mt-4">
+                    {% if jobs.count > 0 %}
+                        <small class="text-muted">Showing {{ jobs.count }} job{{ jobs.count|pluralize }} available</small>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{% static 'job/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

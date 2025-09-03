@@ -53,7 +53,7 @@
                 <nav class="nav flex-column">
                     <a class="nav-link active" href="#"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
                     <a class="nav-link" href="#"><i class="bi bi-briefcase me-2"></i>Job Applications</a>
-                    <a class="nav-link" href="#"><i class="bi bi-search me-2"></i>Browse Jobs</a>
+                    <a class="nav-link" href="{% url 'browse_jobs' %}"><i class="bi bi-search me-2"></i>Browse Jobs</a>
                     <a class="nav-link" href="#"><i class="bi bi-person me-2"></i>Profile</a>
                     <a class="nav-link" href="#"><i class="bi bi-clock-history me-2"></i>Work History</a>
                     <a class="nav-link" href="#"><i class="bi bi-gear me-2"></i>Settings</a>
@@ -84,9 +84,9 @@
                         <p class="text-muted mb-0">Here's your campus job portal overview</p>
                     </div>
                     <div>
-                        <button class="btn btn-primary">
+                        <a class="btn btn-primary" href="{% url 'browse_jobs' %}">
                             <i class="bi bi-plus-lg me-2"></i>Apply for Job
-                        </button>
+                        </a>
                     </div>
                 </div>
                 
@@ -146,7 +146,7 @@
                                                 <p class="text-muted mb-1">{{ job.department.name }}</p>
                                                 <small class="text-primary">{{ job.description }}</small>
                                             </div>
-                                            <button class="btn btn-outline-primary btn-sm">Apply</button>
+                                            <a href="{% url 'apply_job' job.id %}" class="btn btn-outline-primary btn-sm">Apply</a>
                                         </div>
                                     {% endfor %}
                                 {% else %}
@@ -157,7 +157,7 @@
                                     </div>
                                 {% endif %}
                                 <div class="text-center mt-3">
-                                    <a href="#" class="btn btn-primary">View All Jobs</a>
+                                    <a href="{% url 'browse_jobs' %}" class="btn btn-primary">View All Jobs</a>
                                 </div>
                             </div>
                         </div>

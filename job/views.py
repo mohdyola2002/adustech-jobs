@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
 from django.contrib import messages
@@ -161,3 +161,102 @@ def dashboard_view(request):
     }
     
     return render(request, 'job/dashboard.html', context)
+
+@login_required
+def browse_jobs_view(request):
+    # Get the student record for the authenticated user
+    try:
+        student = Student.objects.get(email=request.user.email)
+    except Student.DoesNotExist:
+        messages.error(request, 'Invalid request.')
+        logout(request)
+        return redirect('login')
+    
+    # Get all available jobs
+    jobs = Job.objects.filter(isOpen=True)
+    
+    # Get search parameters
+    search_query = request.GET.get('search', '')
+    department_filter = request.GET.get('department', '')
+    
+    # Apply search filter
+    if search_query:
+        jobs = jobs.filter(title__icontains=search_query)
+    
+    # Apply department filter
+    if department_filter:
+        jobs = jobs.filter(department_id=department_filter)
+    
+    # Get all departments for filter dropdown
+    departments = Department.objects.all()
+    
+    context = {
+        'jobs': jobs,
+        'departments': departments,
+        'search_query': search_query,
+        'department_filter': department_filter,
+    }
+    
+    return render(request, 'job/browse_jobs.html', context)
+
+@login_required
+def apply_job_view(request, job_id):
+    # Get the student record for the authenticated user
+    try:
+        student = Student.objects.get(email=request.user.email)
+    except Student.DoesNotExist:
+        messages.error(request, 'Invalid request.')
+        logout(request)
+        return redirect('login')
+    
+    # Get the job
+    job = get_object_or_404(Job, id=job_id, isOpen=True)
+    
+    # Check if student already applied for this job
+    existing_application = Application.objects.filter(student=student, job=job).first()
+    if existing_application:
+        messages.warning(request, f'You have already applied for {job.title}.')
+        return redirect('browse_jobs')
+    
+    if request.method == 'POST':
+        cover_letter = request.POST.get('cover_letter', '').strip()
+        level = request.POST.get('level', 100)
+        
+        # Get selected shifts
+        morning_shift = request.POST.get('morning_shift') == 'on'
+        afternoon_shift = request.POST.get('afternoon_shift') == 'on'
+        evening_shift = request.POST.get('evening_shift') == 'on'
+        night_shift = request.POST.get('night_shift') == 'on'
+        
+        # Validate that at least one shift is selected if job has shifts
+        if (job.morning_shift or job.afternoon_shift or job.evening_shift or job.night_shift):
+            if not any([morning_shift, afternoon_shift, evening_shift, night_shift]):
+                messages.error(request, 'Please select at least one shift.')
+                context = {'job': job, 'student': student}
+                return render(request, 'job/apply_job.html', context)
+        
+        try:
+            # Create application
+            application = Application.objects.create(
+                student=student,
+                job=job,
+                cover_letter=cover_letter,
+                level=int(level),
+                morning_shift=morning_shift,
+                afternoon_shift=afternoon_shift,
+                evening_shift=evening_shift,
+                night_shift=night_shift,
+            )
+            
+            messages.success(request, f'Your application for {job.title} has been submitted successfully!')
+            return redirect('browse_jobs')
+            
+        except Exception as e:
+            messages.error(request, 'An error occurred while submitting your application. Please try again.')
+            
+    context = {
+        'job': job,
+        'student': student,
+    }
+    
+    return render(request, 'job/apply_job.html', context)

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for {{ job.title }} - ADUSTECH Campus Jobs</title>
+    {% load static %}
+    <link href="{% static 'job/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'job/css/bootstrap-icons.css' %}" rel="stylesheet">
+    <style>
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .main-content {
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+        .card-custom {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+        .nav-link {
+            color: rgba(255,255,255,0.8);
+        }
+        .nav-link:hover, .nav-link.active {
+            color: white;
+            background-color: rgba(255,255,255,0.1);
+        }
+        .job-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px 10px 0 0;
+        }
+        .form-floating > label {
+            color: #666;
+        }
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        .btn-primary-custom {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 8px;
+            padding: 12px 30px;
+            font-weight: 500;
+        }
+        .btn-primary-custom:hover {
+            background: linear-gradient(45deg, #5a6fd8, #6a4190);
+            transform: translateY(-1px);
+        }
+        .shift-options {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        .form-check-input:checked {
+            background-color: #667eea;
+            border-color: #667eea;
+        }
+        .job-details {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 sidebar p-3">
+                <div class="text-center mb-4">
+                    <i class="bi bi-building" style="font-size: 2rem;"></i>
+                    <h5 class="mt-2">ADUSTECH Jobs</h5>
+                    <small>Campus Portal</small>
+                </div>
+                
+                <nav class="nav flex-column">
+                    <a class="nav-link" href="{% url 'dashboard' %}"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+                    <a class="nav-link" href="#"><i class="bi bi-briefcase me-2"></i>Job Applications</a>
+                    <a class="nav-link" href="{% url 'browse_jobs' %}"><i class="bi bi-search me-2"></i>Browse Jobs</a>
+                    <a class="nav-link" href="#"><i class="bi bi-person me-2"></i>Profile</a>
+                    <a class="nav-link" href="#"><i class="bi bi-clock-history me-2"></i>Work History</a>
+                    <a class="nav-link" href="#"><i class="bi bi-gear me-2"></i>Settings</a>
+                </nav>
+                
+                <div class="mt-auto pt-4">
+                    <div class="card bg-transparent border-light">
+                        <div class="card-body text-center">
+                            <i class="bi bi-person-circle" style="font-size: 2rem;"></i>
+                            <h6 class="mt-2">{{ user.first_name }} {{ user.last_name }}</h6>
+                            <small>{{ user.email }}</small>
+                            <div class="mt-3">
+                                <a href="{% url 'logout' %}" class="btn btn-outline-light btn-sm">
+                                    <i class="bi bi-box-arrow-right me-1"></i>Logout
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10 main-content p-4">
+                <!-- Back Button -->
+                <div class="mb-3">
+                    <a href="{% url 'browse_jobs' %}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-2"></i>Back to Jobs
+                    </a>
+                </div>
+
+                <!-- Job Application Form -->
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="card card-custom">
+                            <!-- Job Header -->
+                            <div class="job-header p-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="me-3">
+                                        <i class="bi bi-briefcase" style="font-size: 2.5rem;"></i>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h3 class="mb-1">{{ job.title }}</h3>
+                                        <p class="mb-1 opacity-75">
+                                            <i class="bi bi-building me-2"></i>{{ job.department.name }}
+                                        </p>
+                                        <small class="opacity-75">
+                                            <i class="bi bi-calendar me-1"></i>Apply by {{ job.deadline|date:"F d, Y" }}
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Job Details -->
+                            <div class="p-4">
+                                <div class="job-details mb-4">
+                                    <h5 class="mb-3"><i class="bi bi-info-circle me-2"></i>Job Description</h5>
+                                    <p class="mb-3">{{ job.description }}</p>
+                                    
+                                    {% if job.morning_shift or job.afternoon_shift or job.evening_shift or job.night_shift %}
+                                        <div class="mt-3">
+                                            <h6 class="mb-2">Available Shifts:</h6>
+                                            <div class="d-flex flex-wrap gap-2">
+                                                {% if job.morning_shift %}
+                                                    <span class="badge bg-primary">Morning Shift</span>
+                                                {% endif %}
+                                                {% if job.afternoon_shift %}
+                                                    <span class="badge bg-success">Afternoon Shift</span>
+                                                {% endif %}
+                                                {% if job.evening_shift %}
+                                                    <span class="badge bg-warning">Evening Shift</span>
+                                                {% endif %}
+                                                {% if job.night_shift %}
+                                                    <span class="badge bg-info">Night Shift</span>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Messages -->
+                                {% if messages %}
+                                    {% for message in messages %}
+                                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                            {{ message }}
+                                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                        </div>
+                                    {% endfor %}
+                                {% endif %}
+
+                                <!-- Application Form -->
+                                <form method="post">
+                                    {% csrf_token %}
+                                    
+                                    <div class="row mb-4">
+                                        <div class="col-md-6">
+                                            <h5><i class="bi bi-person me-2"></i>Applicant Information</h5>
+                                            <div class="bg-light p-3 rounded">
+                                                <p class="mb-1"><strong>Name:</strong> {{ student.first_name }} {{ student.last_name }}</p>
+                                                <p class="mb-1"><strong>Registration No:</strong> {{ student.registration_number }}</p>
+                                                <p class="mb-1"><strong>Email:</strong> {{ student.email }}</p>
+                                                <p class="mb-0"><strong>Department:</strong> {{ student.department.name }}</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-floating mb-3">
+                                                <select class="form-control" id="level" name="level" required>
+                                                    <option value="100">100 Level</option>
+                                                    <option value="200">200 Level</option>
+                                                    <option value="300">300 Level</option>
+                                                    <option value="400">400 Level</option>
+                                                    <option value="500">500 Level</option>
+                                                </select>
+                                                <label for="level">Academic Level</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Shift Selection (if applicable) -->
+                                    {% if job.morning_shift or job.afternoon_shift or job.evening_shift or job.night_shift %}
+                                        <div class="shift-options mb-4">
+                                            <h5 class="mb-3"><i class="bi bi-clock me-2"></i>Select Your Preferred Shifts</h5>
+                                            <div class="row">
+                                                {% if job.morning_shift %}
+                                                    <div class="col-md-6 mb-2">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" id="morning_shift" name="morning_shift">
+                                                            <label class="form-check-label" for="morning_shift">
+                                                                <i class="bi bi-sunrise me-2"></i>Morning Shift (6:00 AM - 12:00 PM)
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                {% endif %}
+                                                {% if job.afternoon_shift %}
+                                                    <div class="col-md-6 mb-2">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" id="afternoon_shift" name="afternoon_shift">
+                                                            <label class="form-check-label" for="afternoon_shift">
+                                                                <i class="bi bi-sun me-2"></i>Afternoon Shift (12:00 PM - 6:00 PM)
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                {% endif %}
+                                                {% if job.evening_shift %}
+                                                    <div class="col-md-6 mb-2">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" id="evening_shift" name="evening_shift">
+                                                            <label class="form-check-label" for="evening_shift">
+                                                                <i class="bi bi-sunset me-2"></i>Evening Shift (6:00 PM - 10:00 PM)
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                {% endif %}
+                                                {% if job.night_shift %}
+                                                    <div class="col-md-6 mb-2">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" id="night_shift" name="night_shift">
+                                                            <label class="form-check-label" for="night_shift">
+                                                                <i class="bi bi-moon me-2"></i>Night Shift (10:00 PM - 6:00 AM)
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                {% endif %}
+                                            </div>
+                                            <small class="text-muted">Select all shifts you're available for. You can work multiple shifts if selected.</small>
+                                        </div>
+                                    {% endif %}
+
+                                    <!-- Cover Letter -->
+                                    <div class="mb-4">
+                                        <h5 class="mb-3"><i class="bi bi-file-text me-2"></i>Cover Letter</h5>
+                                        <div class="form-floating">
+                                            <textarea class="form-control" id="cover_letter" name="cover_letter" style="height: 150px" placeholder="Write your cover letter..."></textarea>
+                                            <label for="cover_letter">Tell us why you're interested in this position (Optional)</label>
+                                        </div>
+                                        <div class="form-text">
+                                            <small class="text-muted">
+                                                Share your motivation, relevant experience, or skills that make you a good fit for this job.
+                                            </small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Submit Buttons -->
+                                    <div class="d-flex justify-content-between">
+                                        <a href="{% url 'browse_jobs' %}" class="btn btn-outline-secondary">
+                                            <i class="bi bi-x-lg me-2"></i>Cancel
+                                        </a>
+                                        <button type="submit" class="btn btn-primary-custom">
+                                            <i class="bi bi-send me-2"></i>Submit Application
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{% static 'job/js/bootstrap.bundle.min.js' %}"></script>
+    <script>
+        // Form validation for shifts
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const hasShifts = {{ job.morning_shift|yesno:"true,false" }} || 
+                             {{ job.afternoon_shift|yesno:"true,false" }} || 
+                             {{ job.evening_shift|yesno:"true,false" }} || 
+                             {{ job.night_shift|yesno:"true,false" }};
+            
+            if (hasShifts) {
+                const morningChecked = document.getElementById('morning_shift')?.checked || false;
+                const afternoonChecked = document.getElementById('afternoon_shift')?.checked || false;
+                const eveningChecked = document.getElementById('evening_shift')?.checked || false;
+                const nightChecked = document.getElementById('night_shift')?.checked || false;
+                
+                if (!morningChecked && !afternoonChecked && !eveningChecked && !nightChecked) {
+                    e.preventDefault();
+                    alert('Please select at least one shift you are available for.');
+                    return false;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
