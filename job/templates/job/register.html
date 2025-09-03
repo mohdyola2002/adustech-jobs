@@ -146,12 +146,12 @@
 
                 <div class="form-floating mb-3">
                     <input type="text" class="form-control" id="student_id" name="student_id" placeholder="Student ID" required>
-                    <label for="student_id">Student ID (e.g., ADUSTECH/2023/001)</label>
+                    <label for="student_id">Registration No (e.g., UG18/COMS/1010)</label>
                 </div>
 
                 <div class="form-floating mb-3">
                     <input type="email" class="form-control" id="email" name="email" placeholder="Email" required>
-                    <label for="email">University Email</label>
+                    <label for="email">Email</label>
                 </div>
 
                 <div class="form-floating mb-3">
@@ -159,35 +159,18 @@
                     <label for="phone">Phone Number</label>
                 </div>
 
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-floating mb-3">
-                            <select class="form-control" id="level" name="level" required>
-                                <option value="">Select Level</option>
-                                <option value="100">100 Level</option>
-                                <option value="200">200 Level</option>
-                                <option value="300">300 Level</option>
-                                <option value="400">400 Level</option>
-                                <option value="500">500 Level</option>
-                            </select>
-                            <label for="level">Academic Level</label>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-floating mb-3">
-                            <select class="form-control" id="department" name="department" required>
-                                <option value="">Select Department</option>
-                                <option value="computer_science">Computer Science</option>
-                                <option value="mathematics">Mathematics</option>
-                                <option value="physics">Physics</option>
-                                <option value="chemistry">Chemistry</option>
-                                <option value="biology">Biology</option>
-                                <option value="engineering">Engineering</option>
-                                <option value="other">Other</option>
-                            </select>
-                            <label for="department">Department</label>
-                        </div>
-                    </div>
+                <div class="form-floating mb-3">
+                    <select class="form-control" id="department" name="department" required>
+                        <option value="">Select Department</option>
+                        <option value="computer_science">Computer Science</option>
+                        <option value="mathematics">Mathematics</option>
+                        <option value="physics">Physics</option>
+                        <option value="chemistry">Chemistry</option>
+                        <option value="biology">Biology</option>
+                        <option value="engineering">Engineering</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <label for="department">Department</label>
                 </div>
 
                 <div class="form-floating mb-3">
@@ -198,28 +181,6 @@
                 <div class="form-floating mb-3">
                     <input type="password" class="form-control" id="password2" name="password2" placeholder="Confirm Password" required>
                     <label for="password2">Confirm Password</label>
-                </div>
-
-                <div class="student-info">
-                    <h6><i class="bi bi-clock me-2"></i>Work Preferences</h6>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="morning_shift" name="preferred_shifts" value="morning">
-                        <label class="form-check-label" for="morning_shift">
-                            Morning Shift (8AM - 12PM)
-                        </label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="afternoon_shift" name="preferred_shifts" value="afternoon">
-                        <label class="form-check-label" for="afternoon_shift">
-                            Afternoon Shift (12PM - 4PM)
-                        </label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="evening_shift" name="preferred_shifts" value="evening">
-                        <label class="form-check-label" for="evening_shift">
-                            Evening Shift (4PM - 8PM)
-                        </label>
-                    </div>
                 </div>
 
                 <div class="form-check mb-3">
