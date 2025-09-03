@@ -5,7 +5,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
-from .models import Department, Student
+from .models import Department, Student, Job, Application, Contract
 
 def landing_page(request):
     return render(request, 'job/landing.html')
@@ -132,4 +132,32 @@ def logout_view(request):
 
 @login_required
 def dashboard_view(request):
-    return render(request, 'job/dashboard.html')
+    # Get the student record for the authenticated user
+    try:
+        student = Student.objects.get(email=request.user.email)
+    except Student.DoesNotExist:
+        messages.error(request, 'Invalid request.')
+        logout(request)
+        return redirect('login')
+    
+    # Get available jobs (open jobs only)
+    available_jobs = Job.objects.filter(isOpen=True)
+    jobs_count = available_jobs.count()
+    
+    # Get student's applications count
+    applications_count = 0
+    accepted_jobs_count = 0
+    
+    if student:
+        applications_count = Application.objects.filter(student=student).count()
+        # Get accepted jobs count from contracts
+        accepted_jobs_count = Contract.objects.filter(application__student=student).count()
+    
+    context = {
+        'available_jobs': available_jobs,
+        'jobs_count': jobs_count,
+        'applications_count': applications_count,
+        'accepted_jobs_count': accepted_jobs_count,
+    }
+    
+    return render(request, 'job/dashboard.html', context)
