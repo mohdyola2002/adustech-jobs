@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - ADUSTECH Campus Jobs</title>
+    {% load static %}
+    <link href="{% static 'job/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'job/css/bootstrap-icons.css' %}" rel="stylesheet">
+    <style>
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .main-content {
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+        .card-custom {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+        .nav-link {
+            color: rgba(255,255,255,0.8);
+        }
+        .nav-link:hover, .nav-link.active {
+            color: white;
+            background-color: rgba(255,255,255,0.1);
+        }
+        .profile-header {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            margin: 0 auto 1rem;
+        }
+        .info-item {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        .info-label {
+            font-weight: 600;
+            color: #495057;
+            min-width: 150px;
+            display: inline-block;
+        }
+        .info-value {
+            color: #6c757d;
+        }
+        .stats-card {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 sidebar p-3">
+                <div class="text-center mb-4">
+                    <i class="bi bi-building" style="font-size: 2rem;"></i>
+                    <h5 class="mt-2">ADUSTECH Jobs</h5>
+                    <small>Campus Portal</small>
+                </div>
+                
+                <nav class="nav flex-column">
+                    <a class="nav-link" href="{% url 'dashboard' %}"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+                    <a class="nav-link" href="{% url 'applications' %}"><i class="bi bi-briefcase me-2"></i>Job Applications</a>
+                    <a class="nav-link" href="{% url 'browse_jobs' %}"><i class="bi bi-search me-2"></i>Browse Jobs</a>
+                    <a class="nav-link active" href="{% url 'profile' %}"><i class="bi bi-person me-2"></i>Profile</a>
+                    <a class="nav-link" href="{% url 'work_history' %}"><i class="bi bi-clock-history me-2"></i>Work History</a>
+                    <a class="nav-link" href="{% url 'settings' %}"><i class="bi bi-gear me-2"></i>Settings</a>
+                </nav>
+                
+                <div class="mt-auto pt-4">
+                    <div class="card bg-transparent border-light">
+                        <div class="card-body text-center">
+                            <i class="bi bi-person-circle" style="font-size: 2rem;"></i>
+                            <h6 class="mt-2">{{ user.first_name }} {{ user.last_name }}</h6>
+                            <small>{{ user.email }}</small>
+                            <div class="mt-3">
+                                <a href="{% url 'logout' %}" class="btn btn-outline-light btn-sm">
+                                    <i class="bi bi-box-arrow-right me-1"></i>Logout
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10 main-content p-4">
+                <!-- Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2><i class="bi bi-person me-2"></i>My Profile</h2>
+                        <p class="text-muted mb-0">View your personal information and account details</p>
+                    </div>
+                    <div>
+                        <a class="btn btn-primary" href="{% url 'settings' %}">
+                            <i class="bi bi-gear me-2"></i>Edit Profile
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Messages -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+                
+                <div class="row">
+                    <!-- Profile Information -->
+                    <div class="col-lg-8">
+                        <!-- Profile Header -->
+                        <div class="profile-header text-center">
+                            <div class="profile-avatar">
+                                {{ student.first_name|first|upper }}{{ student.last_name|first|upper }}
+                            </div>
+                            <h3>{{ student.first_name }} {{ student.last_name }}</h3>
+                            <p class="text-muted mb-1">{{ student.registration_number }}</p>
+                            <p class="text-muted">{{ student.department.name }}</p>
+                        </div>
+                        
+                        <!-- Personal Information -->
+                        <div class="card card-custom mb-4">
+                            <div class="card-header bg-white">
+                                <h5 class="mb-0"><i class="bi bi-person-lines-fill me-2"></i>Personal Information</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="info-item">
+                                    <span class="info-label">Full Name:</span>
+                                    <span class="info-value">{{ student.first_name }} {{ student.last_name }}</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Registration Number:</span>
+                                    <span class="info-value">{{ student.registration_number }}</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Email Address:</span>
+                                    <span class="info-value">{{ student.email }}</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Phone Number:</span>
+                                    <span class="info-value">{{ student.phone }}</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Department:</span>
+                                    <span class="info-value">{{ student.department.name }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Account Information -->
+                        <div class="card card-custom mb-4">
+                            <div class="card-header bg-white">
+                                <h5 class="mb-0"><i class="bi bi-shield-lock me-2"></i>Account Information</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="info-item">
+                                    <span class="info-label">Username:</span>
+                                    <span class="info-value">{{ user.username }}</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Account Created:</span>
+                                    <span class="info-value">{{ user.date_joined|date:"M d, Y H:i" }}</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Last Login:</span>
+                                    <span class="info-value">
+                                        {% if user.last_login %}
+                                            {{ user.last_login|date:"M d, Y H:i" }}
+                                        {% else %}
+                                            Never
+                                        {% endif %}
+                                    </span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Account Status:</span>
+                                    <span class="info-value">
+                                        {% if user.is_active %}
+                                            <span class="badge bg-success">Active</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">Inactive</span>
+                                        {% endif %}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Statistics Sidebar -->
+                    <div class="col-lg-4">
+                        <!-- Quick Stats -->
+                        <div class="card stats-card card-custom mb-4">
+                            <div class="card-body">
+                                <h5><i class="bi bi-bar-chart me-2"></i>Quick Stats</h5>
+                                <hr style="border-color: rgba(255,255,255,0.3);">
+                                <div class="row text-center">
+                                    <div class="col-6 mb-3">
+                                        <h3>{{ total_applications }}</h3>
+                                        <small>Total Applications</small>
+                                    </div>
+                                    <div class="col-6 mb-3">
+                                        <h3>{{ pending_applications }}</h3>
+                                        <small>Pending</small>
+                                    </div>
+                                    <div class="col-6">
+                                        <h3>{{ accepted_applications }}</h3>
+                                        <small>Accepted</small>
+                                    </div>
+                                    <div class="col-6">
+                                        <h3>{{ active_contracts }}</h3>
+                                        <small>Active Jobs</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Recent Activity -->
+                        <div class="card card-custom">
+                            <div class="card-header bg-white">
+                                <h6 class="mb-0"><i class="bi bi-clock-history me-2"></i>Recent Applications</h6>
+                            </div>
+                            <div class="card-body">
+                                {% if recent_applications %}
+                                    {% for application in recent_applications %}
+                                        <div class="d-flex justify-content-between align-items-center {% if not forloop.last %}mb-3{% endif %}">
+                                            <div>
+                                                <h6 class="mb-1">{{ application.job.title }}</h6>
+                                                <small class="text-muted">{{ application.applied_at|date:"M d, Y" }}</small>
+                                            </div>
+                                            <span class="badge bg-{{ application.status|lower }}">{{ application.status }}</span>
+                                        </div>
+                                        {% if not forloop.last %}
+                                            <hr>
+                                        {% endif %}
+                                    {% endfor %}
+                                    <div class="text-center mt-3">
+                                        <a href="{% url 'applications' %}" class="btn btn-outline-primary btn-sm">View All</a>
+                                    </div>
+                                {% else %}
+                                    <div class="text-center text-muted py-3">
+                                        <i class="bi bi-inbox" style="font-size: 2rem; opacity: 0.3;"></i>
+                                        <p class="mt-2 mb-0">No applications yet</p>
+                                        <small>Start by browsing available jobs</small>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{% static 'job/js/bootstrap.bundle.min.js' %}"></script>
+    <script>
+        // Auto-hide success messages
+        setTimeout(() => {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                alert.style.display = 'none';
+            });
+        }, 5000);
+    </script>
+</body>
+</html>

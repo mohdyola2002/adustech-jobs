@@ -1,10 +1,11 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
 from django.contrib.auth.models import User
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
+from datetime import date
 from .models import Department, Student, Job, Application, Contract
 
 def landing_page(request):
@@ -260,3 +261,241 @@ def apply_job_view(request, job_id):
     }
     
     return render(request, 'job/apply_job.html', context)
+
+@login_required
+def applications_view(request):
+    # Get the student record for the authenticated user
+    try:
+        student = Student.objects.get(email=request.user.email)
+    except Student.DoesNotExist:
+        messages.error(request, 'Invalid request.')
+        logout(request)
+        return redirect('login')
+    
+    # Get all applications for the student
+    applications = Application.objects.filter(student=student).order_by('-applied_at')
+    
+    # Calculate statistics
+    total_applications = applications.count()
+    pending_count = applications.filter(status='Pending').count()
+    reviewed_count = applications.filter(status='Reviewed').count()
+    accepted_count = applications.filter(status='Accepted').count()
+    rejected_count = applications.filter(status='Rejected').count()
+    
+    context = {
+        'applications': applications,
+        'total_applications': total_applications,
+        'pending_count': pending_count,
+        'reviewed_count': reviewed_count,
+        'accepted_count': accepted_count,
+        'rejected_count': rejected_count,
+    }
+    
+    return render(request, 'job/applications.html', context)
+
+@login_required
+def withdraw_application_view(request, application_id):
+    # Get the student record for the authenticated user
+    try:
+        student = Student.objects.get(email=request.user.email)
+    except Student.DoesNotExist:
+        messages.error(request, 'Invalid request.')
+        logout(request)
+        return redirect('login')
+    
+    # Get the application
+    application = get_object_or_404(Application, id=application_id, student=student)
+    
+    # Check if application can be withdrawn (only pending applications)
+    if application.status != 'Pending':
+        messages.error(request, 'You can only withdraw pending applications.')
+        return redirect('applications')
+    
+    if request.method == 'POST':
+        job_title = application.job.title
+        application.delete()
+        messages.success(request, f'Your application for "{job_title}" has been withdrawn successfully.')
+        return redirect('applications')
+    
+    # If GET request, redirect to applications page
+    return redirect('applications')
+
+@login_required
+def profile_view(request):
+    # Get the student record for the authenticated user
+    try:
+        student = Student.objects.get(email=request.user.email)
+    except Student.DoesNotExist:
+        messages.error(request, 'Invalid request.')
+        logout(request)
+        return redirect('login')
+    
+    # Get statistics for the student
+    applications = Application.objects.filter(student=student)
+    total_applications = applications.count()
+    pending_applications = applications.filter(status='Pending').count()
+    accepted_applications = applications.filter(status='Accepted').count()
+    active_contracts = Contract.objects.filter(application__student=student).count()
+    
+    # Get recent applications (last 5)
+    recent_applications = applications.order_by('-applied_at')[:5]
+    
+    context = {
+        'student': student,
+        'total_applications': total_applications,
+        'pending_applications': pending_applications,
+        'accepted_applications': accepted_applications,
+        'active_contracts': active_contracts,
+        'recent_applications': recent_applications,
+    }
+    
+    return render(request, 'job/profile.html', context)
+
+@login_required
+def settings_view(request):
+    # Get the student record for the authenticated user
+    try:
+        student = Student.objects.get(email=request.user.email)
+    except Student.DoesNotExist:
+        messages.error(request, 'Invalid request.')
+        logout(request)
+        return redirect('login')
+    
+    context = {
+        'student': student,
+    }
+    
+    return render(request, 'job/settings.html', context)
+
+@login_required
+def update_profile_view(request):
+    if request.method != 'POST':
+        return redirect('settings')
+    
+    # Get the student record for the authenticated user
+    try:
+        student = Student.objects.get(email=request.user.email)
+    except Student.DoesNotExist:
+        messages.error(request, 'Invalid request.')
+        logout(request)
+        return redirect('login')
+    
+    # Get form data - only phone number can be updated
+    phone = request.POST.get('phone', '').strip()
+    
+    # Validation
+    if not phone:
+        messages.error(request, 'Phone number is required.')
+        return redirect('settings')
+    
+    # Basic phone number validation (you can add more sophisticated validation)
+    if len(phone) < 10:
+        messages.error(request, 'Please enter a valid phone number.')
+        return redirect('settings')
+    
+    try:
+        # Update only the phone number
+        student.phone = phone
+        student.save()
+        
+        messages.success(request, 'Your phone number has been updated successfully!')
+        return redirect('profile')
+        
+    except Exception:
+        messages.error(request, 'An error occurred while updating your phone number. Please try again.')
+        return redirect('settings')
+
+@login_required
+def change_password_view(request):
+    if request.method != 'POST':
+        return redirect('settings')
+    
+    current_password = request.POST.get('current_password', '')
+    new_password1 = request.POST.get('new_password1', '')
+    new_password2 = request.POST.get('new_password2', '')
+    
+    # Validation
+    if not all([current_password, new_password1, new_password2]):
+        messages.error(request, 'All password fields are required.')
+        return redirect('settings')
+    
+    # Check current password
+    if not request.user.check_password(current_password):
+        messages.error(request, 'Current password is incorrect.')
+        return redirect('settings')
+    
+    # Check if new passwords match
+    if new_password1 != new_password2:
+        messages.error(request, 'New passwords do not match.')
+        return redirect('settings')
+    
+    # Check password length
+    if len(new_password1) < 6:
+        messages.error(request, 'New password must be at least 6 characters long.')
+        return redirect('settings')
+    
+    try:
+        # Update password
+        request.user.set_password(new_password1)
+        request.user.save()
+        
+        # Update session to prevent logout
+        update_session_auth_hash(request, request.user)
+        
+        messages.success(request, 'Your password has been changed successfully!')
+        return redirect('settings')
+        
+    except Exception as e:
+        messages.error(request, 'An error occurred while changing your password. Please try again.')
+        return redirect('settings')
+
+@login_required
+def work_history_view(request):
+    # Get the student record for the authenticated user
+    try:
+        student = Student.objects.get(email=request.user.email)
+    except Student.DoesNotExist:
+        messages.error(request, 'Invalid request.')
+        logout(request)
+        return redirect('login')
+    
+    # Get all contracts for the student
+    contracts = Contract.objects.filter(
+        application__student=student
+    ).select_related(
+        'application__job', 'department'
+    ).order_by('-created_at')
+    
+    # Add status and duration to each contract
+    today = date.today()
+    for contract in contracts:
+        # Calculate duration
+        contract.duration = (contract.end_date - contract.start_date).days + 1
+        
+        # Determine status
+        if contract.start_date > today:
+            contract.status = 'upcoming'
+        elif contract.end_date < today:
+            contract.status = 'completed'
+        else:
+            contract.status = 'active'
+    
+    # Calculate statistics
+    total_contracts = contracts.count()
+    active_contracts = sum(1 for c in contracts if c.status == 'active')
+    completed_contracts = sum(1 for c in contracts if c.status == 'completed')
+    upcoming_contracts = sum(1 for c in contracts if c.status == 'upcoming')
+    
+    # Calculate total work days (only for completed contracts)
+    total_work_days = sum(c.duration for c in contracts if c.status == 'completed')
+    
+    context = {
+        'contracts': contracts,
+        'total_contracts': total_contracts,
+        'active_contracts': active_contracts,
+        'completed_contracts': completed_contracts,
+        'upcoming_contracts': upcoming_contracts,
+        'total_work_days': total_work_days,
+    }
+    
+    return render(request, 'job/work_history.html', context)
