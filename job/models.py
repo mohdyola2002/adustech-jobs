@@ -46,6 +46,7 @@ class Application(models.Model):
     evening_shift = models.BooleanField(default=False)
     night_shift = models.BooleanField(default=False)
     level = models.IntegerField(default=100)
+    remarks = models.TextField(blank=True, null=True)
 
     class Meta:
         unique_together = ('student', 'job')
