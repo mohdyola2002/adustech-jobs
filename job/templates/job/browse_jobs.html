@@ -7,87 +7,33 @@
     {% load static %}
     <link href="{% static 'job/css/bootstrap.min.css' %}" rel="stylesheet">
     <link href="{% static 'job/css/bootstrap-icons.css' %}" rel="stylesheet">
-    <style>
-        .sidebar {
-            min-height: 100vh;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-        .main-content {
-            background: #f8f9fa;
-            min-height: 100vh;
-        }
-        .card-custom {
-            border: none;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            border-radius: 10px;
-        }
-        .nav-link {
-            color: rgba(255,255,255,0.8);
-        }
-        .nav-link:hover, .nav-link.active {
-            color: white;
-            background-color: rgba(255,255,255,0.1);
-        }
-        .search-section {
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
-        .job-card {
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        .job-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
-        .job-title {
-            color: #333;
-            font-weight: 600;
-        }
-        .job-department {
-            color: #667eea;
-            font-weight: 500;
-        }
-        .job-description {
-            color: #666;
-            font-size: 0.9rem;
-        }
-        .job-meta {
-            font-size: 0.8rem;
-            color: #999;
-        }
-    </style>
 </head>
 <body>
     <div class="container-fluid">
         <div class="row">
             <!-- Sidebar -->
-            <div class="col-md-3 col-lg-2 sidebar p-3">
+            <div class="col-md-3 col-lg-2 bg-dark text-white p-3" style="min-height: 100vh;">
                 <div class="text-center mb-4">
-                    <i class="bi bi-building" style="font-size: 2rem;"></i>
+                    <i class="bi bi-building fs-1"></i>
                     <h5 class="mt-2">ADUSTECH Jobs</h5>
                     <small>Campus Portal</small>
                 </div>
                 
                 <nav class="nav flex-column">
-                    <a class="nav-link" href="{% url 'dashboard' %}"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
-                    <a class="nav-link" href="{% url 'applications' %}"><i class="bi bi-briefcase me-2"></i>Job Applications</a>
-                    <a class="nav-link active" href="{% url 'browse_jobs' %}"><i class="bi bi-search me-2"></i>Browse Jobs</a>
-                    <a class="nav-link" href="{% url 'profile' %}"><i class="bi bi-person me-2"></i>Profile</a>
-                    <a class="nav-link" href="{% url 'work_history' %}"><i class="bi bi-clock-history me-2"></i>Work History</a>
-                    <a class="nav-link" href="{% url 'settings' %}"><i class="bi bi-gear me-2"></i>Settings</a>
+                    <a class="nav-link text-light" href="{% url 'dashboard' %}"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+                    <a class="nav-link text-light" href="{% url 'applications' %}"><i class="bi bi-briefcase me-2"></i>Job Applications</a>
+                    <a class="nav-link text-white bg-primary rounded mb-1" href="{% url 'browse_jobs' %}"><i class="bi bi-search me-2"></i>Browse Jobs</a>
+                    <a class="nav-link text-light" href="{% url 'profile' %}"><i class="bi bi-person me-2"></i>Profile</a>
+                    <a class="nav-link text-light" href="{% url 'work_history' %}"><i class="bi bi-clock-history me-2"></i>Work History</a>
+                    <a class="nav-link text-light" href="{% url 'settings' %}"><i class="bi bi-gear me-2"></i>Settings</a>
                 </nav>
                 
                 <div class="mt-auto pt-4">
-                    <div class="card bg-transparent border-light">
+                    <div class="card bg-secondary">
                         <div class="card-body text-center">
-                            <i class="bi bi-person-circle" style="font-size: 2rem;"></i>
-                            <h6 class="mt-2">{{ user.first_name }} {{ user.last_name }}</h6>
-                            <small>{{ user.email }}</small>
+                            <i class="bi bi-person-circle fs-1"></i>
+                            <h6 class="mt-2 text-white">{{ user.first_name }} {{ user.last_name }}</h6>
+                            <small class="text-white-50">{{ user.email }}</small>
                             <div class="mt-3">
                                 <a href="{% url 'logout' %}" class="btn btn-outline-light btn-sm">
                                     <i class="bi bi-box-arrow-right me-1"></i>Logout
@@ -99,7 +45,7 @@
             </div>
             
             <!-- Main Content -->
-            <div class="col-md-9 col-lg-10 main-content p-4">
+            <div class="col-md-9 col-lg-10 bg-light p-4" style="min-height: 100vh;">
                 <!-- Header -->
                 <div class="d-flex justify-content-between align-items-center mb-4">
                     <div>
@@ -151,11 +97,12 @@
                     {% if jobs %}
                         {% for job in jobs %}
                             <div class="col-lg-6 mb-4">
-                                <div class="job-card p-4 h-100">
+                                <div class="card h-100">
+                                    <div class="card-body">
                                     <div class="d-flex justify-content-between align-items-start mb-3">
                                         <div class="flex-grow-1">
-                                            <h5 class="job-title mb-2">{{ job.title }}</h5>
-                                            <p class="job-department mb-1">
+                                            <h5 class="mb-2">{{ job.title }}</h5>
+                                            <p class="text-primary mb-1">
                                                 <i class="bi bi-building me-1"></i>{{ job.department.name }}
                                             </p>
                                         </div>
@@ -164,11 +111,11 @@
                                         </a>
                                     </div>
                                     
-                                    <div class="job-description mb-3">
-                                        <p class="mb-2">{{ job.description|truncatewords:20 }}</p>
+                                    <div class="mb-3">
+                                        <p class="text-muted mb-2">{{ job.description|truncatewords:20 }}</p>
                                     </div>
                                     
-                                    <div class="job-meta d-flex justify-content-between align-items-center">
+                                    <div class="d-flex justify-content-between align-items-center">
                                         <small class="text-muted">
                                             <i class="bi bi-calendar me-1"></i>Posted: {{ job.posted_at|date:"M d, Y" }}
                                         </small>
@@ -197,19 +144,22 @@
                                             </div>
                                         </div>
                                     {% endif %}
+                                    </div>
                                 </div>
                             </div>
                         {% endfor %}
                     {% else %}
                         <div class="col-12">
-                            <div class="text-center py-5">
-                                <i class="bi bi-search" style="font-size: 4rem; opacity: 0.3; color: #667eea;"></i>
-                                <h4 class="mt-3 text-muted">No jobs found</h4>
-                                {% if search_query or department_filter %}
-                                    <p class="text-muted">Try adjusting your search criteria or <a href="{% url 'browse_jobs' %}">view all jobs</a></p>
-                                {% else %}
-                                    <p class="text-muted">There are currently no available job positions. Check back later for new opportunities!</p>
-                                {% endif %}
+                            <div class="card">
+                                <div class="card-body text-center py-5">
+                                    <i class="bi bi-search fs-1 text-muted opacity-25"></i>
+                                    <h4 class="mt-3 text-muted">No jobs found</h4>
+                                    {% if search_query or department_filter %}
+                                        <p class="text-muted">Try adjusting your search criteria or <a href="{% url 'browse_jobs' %}">view all jobs</a></p>
+                                    {% else %}
+                                        <p class="text-muted">There are currently no available job positions. Check back later for new opportunities!</p>
+                                    {% endif %}
+                                </div>
                             </div>
                         </div>
                     {% endif %}

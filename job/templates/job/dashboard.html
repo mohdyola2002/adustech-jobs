@@ -7,64 +7,33 @@
     {% load static %}
     <link href="{% static 'job/css/bootstrap.min.css' %}" rel="stylesheet">
     <link href="{% static 'job/css/bootstrap-icons.css' %}" rel="stylesheet">
-    <style>
-        .sidebar {
-            min-height: 100vh;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-        .main-content {
-            background: #f8f9fa;
-            min-height: 100vh;
-        }
-        .card-custom {
-            border: none;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            border-radius: 10px;
-        }
-        .stat-card {
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            color: white;
-        }
-        .nav-link {
-            color: rgba(255,255,255,0.8);
-        }
-        .nav-link:hover, .nav-link.active {
-            color: white;
-            background-color: rgba(255,255,255,0.1);
-        }
-        .welcome-card {
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
-            border: none;
-        }
-    </style>
 </head>
 <body>
     <div class="container-fluid">
         <div class="row">
             <!-- Sidebar -->
-            <div class="col-md-3 col-lg-2 sidebar p-3">
+            <div class="col-md-3 col-lg-2 bg-dark text-white p-3" style="min-height: 100vh;">
                 <div class="text-center mb-4">
-                    <i class="bi bi-building" style="font-size: 2rem;"></i>
+                    <i class="bi bi-building fs-1"></i>
                     <h5 class="mt-2">ADUSTECH Jobs</h5>
                     <small>Campus Portal</small>
                 </div>
                 
                 <nav class="nav flex-column">
-                    <a class="nav-link active" href="#"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
-                    <a class="nav-link" href="{% url 'applications' %}"><i class="bi bi-briefcase me-2"></i>Job Applications</a>
-                    <a class="nav-link" href="{% url 'browse_jobs' %}"><i class="bi bi-search me-2"></i>Browse Jobs</a>
-                    <a class="nav-link" href="{% url 'profile' %}"><i class="bi bi-person me-2"></i>Profile</a>
-                    <a class="nav-link" href="{% url 'work_history' %}"><i class="bi bi-clock-history me-2"></i>Work History</a>
-                    <a class="nav-link" href="{% url 'settings' %}"><i class="bi bi-gear me-2"></i>Settings</a>
+                    <a class="nav-link text-white bg-primary rounded mb-1" href="#"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+                    <a class="nav-link text-light" href="{% url 'applications' %}"><i class="bi bi-briefcase me-2"></i>Job Applications</a>
+                    <a class="nav-link text-light" href="{% url 'browse_jobs' %}"><i class="bi bi-search me-2"></i>Browse Jobs</a>
+                    <a class="nav-link text-light" href="{% url 'profile' %}"><i class="bi bi-person me-2"></i>Profile</a>
+                    <a class="nav-link text-light" href="{% url 'work_history' %}"><i class="bi bi-clock-history me-2"></i>Work History</a>
+                    <a class="nav-link text-light" href="{% url 'settings' %}"><i class="bi bi-gear me-2"></i>Settings</a>
                 </nav>
                 
                 <div class="mt-auto pt-4">
-                    <div class="card bg-transparent border-light">
+                    <div class="card bg-secondary">
                         <div class="card-body text-center">
-                            <i class="bi bi-person-circle" style="font-size: 2rem;"></i>
-                            <h6 class="mt-2">{{ user.first_name }} {{ user.last_name }}</h6>
-                            <small>{{ user.email }}</small>
+                            <i class="bi bi-person-circle fs-1"></i>
+                            <h6 class="mt-2 text-white">{{ user.first_name }} {{ user.last_name }}</h6>
+                            <small class="text-white-50">{{ user.email }}</small>
                             <div class="mt-3">
                                 <a href="{% url 'logout' %}" class="btn btn-outline-light btn-sm">
                                     <i class="bi bi-box-arrow-right me-1"></i>Logout
@@ -76,7 +45,7 @@
             </div>
             
             <!-- Main Content -->
-            <div class="col-md-9 col-lg-10 main-content p-4">
+            <div class="col-md-9 col-lg-10 bg-light p-4" style="min-height: 100vh;">
                 <!-- Header -->
                 <div class="d-flex justify-content-between align-items-center mb-4">
                     <div>
@@ -93,48 +62,39 @@
                 <!-- Statistics Cards -->
                 <div class="row mb-4">
                     <div class="col-md-4 mb-3">
-                        <div class="card stat-card card-custom">
+                        <div class="card">
                             <div class="card-body text-center">
-                                <i class="bi bi-file-earmark-text" style="font-size: 2rem;"></i>
+                                <i class="bi bi-file-earmark-text fs-1 text-primary"></i>
                                 <h3 class="mt-2">{{ applications_count }}</h3>
-                                <p class="mb-0">Applications</p>
+                                <p class="mb-0 text-muted">Applications</p>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-4 mb-3">
-                        <div class="card card-custom">
+                        <div class="card">
                             <div class="card-body text-center">
-                                <i class="bi bi-briefcase text-primary" style="font-size: 2rem;"></i>
-                                <h3 class="mt-2 text-primary">{{ jobs_count }}</h3>
+                                <i class="bi bi-briefcase fs-1 text-success"></i>
+                                <h3 class="mt-2">{{ jobs_count }}</h3>
                                 <p class="mb-0 text-muted">Available Jobs</p>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-4 mb-3">
-                        <div class="card card-custom">
+                        <div class="card">
                             <div class="card-body text-center">
-                                <i class="bi bi-briefcase text-success" style="font-size: 2rem;"></i>
-                                <h3 class="mt-2 text-success">{{ accepted_jobs_count }}</h3>
+                                <i class="bi bi-check-circle fs-1 text-info"></i>
+                                <h3 class="mt-2">{{ accepted_jobs_count }}</h3>
                                 <p class="mb-0 text-muted">Accepted Jobs</p>
                             </div>
                         </div>
                     </div>
-                    <!-- <div class="col-md-3 mb-3">
-                        <div class="card card-custom">
-                            <div class="card-body text-center">
-                                <i class="bi bi-cash text-warning" style="font-size: 2rem;"></i>
-                                <h3 class="mt-2 text-warning">₦0</h3>
-                                <p class="mb-0 text-muted">Earnings</p>
-                            </div>
-                        </div>
-                    </div> -->
                 </div>
                 
                 <!-- Recent Jobs -->
                 <div class="row">
                     <div class="col-md-8">
-                        <div class="card card-custom">
-                            <div class="card-header bg-white">
+                        <div class="card">
+                            <div class="card-header">
                                 <h5 class="mb-0"><i class="bi bi-briefcase me-2"></i>Available Campus Jobs</h5>
                             </div>
                             <div class="card-body">
@@ -144,14 +104,14 @@
                                             <div>
                                                 <h6 class="mb-1">{{ job.title }}</h6>
                                                 <p class="text-muted mb-1">{{ job.department.name }}</p>
-                                                <small class="text-primary">{{ job.description }}</small>
+                                                <small class="text-muted">{{ job.description }}</small>
                                             </div>
                                             <a href="{% url 'apply_job' job.id %}" class="btn btn-outline-primary btn-sm">Apply</a>
                                         </div>
                                     {% endfor %}
                                 {% else %}
                                     <div class="text-center text-muted py-4">
-                                        <i class="bi bi-briefcase" style="font-size: 3rem; opacity: 0.3;"></i>
+                                        <i class="bi bi-briefcase fs-1 opacity-25"></i>
                                         <p class="mt-3">No jobs available</p>
                                         <small>New job opportunities will appear here when posted</small>
                                     </div>
@@ -164,29 +124,20 @@
                     </div>
                     
                     <div class="col-md-4">
-                        <!-- <div class="card card-custom">
-                            <div class="card-header bg-white">
-                                <h6 class="mb-0"><i class="bi bi-bell me-2"></i>Recent Activity</h6>
-                            </div>
-                            <div class="card-body">
-                                <div class="text-center text-muted py-4">
-                                    <i class="bi bi-inbox" style="font-size: 3rem; opacity: 0.3;"></i>
-                                    <p class="mt-3">No recent activity</p>
-                                    <small>Your job applications and updates will appear here</small>
-                                </div>
-                            </div>
-                        </div> -->
-                        
-                        <div class="card card-custom">
-                            <div class="card-header bg-white">
+                        <div class="card">
+                            <div class="card-header">
                                 <h6 class="mb-0"><i class="bi bi-info-circle me-2"></i>Quick Tips</h6>
                             </div>
                             <div class="card-body">
-                                <small class="text-muted">
-                                    <p><strong>💡 Tip:</strong> Complete your profile to get better job matches.</p>
-                                    <p><strong>📅 Tip:</strong> Check your dashboard regularly for new opportunities.</p>
-                                    <p><strong>⭐ Tip:</strong> Apply early for popular positions.</p>
-                                </small>
+                                <div class="alert alert-info">
+                                    <small><strong>Tip:</strong> Complete your profile to get better job matches.</small>
+                                </div>
+                                <div class="alert alert-warning">
+                                    <small><strong>Tip:</strong> Check your dashboard regularly for new opportunities.</small>
+                                </div>
+                                <div class="alert alert-success">
+                                    <small><strong>Tip:</strong> Apply early for popular positions.</small>
+                                </div>
                             </div>
                         </div>
                     </div>
