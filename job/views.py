@@ -9,7 +9,22 @@ from datetime import date
 from .models import Department, Student, Job, Application, Contract
 
 def landing_page(request):
-    return render(request, 'job/landing.html')
+    # Get open jobs with their departments for the landing page
+    available_jobs = Job.objects.filter(isOpen=True).select_related('department')[:6]  # Limit to 6 jobs for display
+
+    # Get some basic statistics
+    stats = {
+        'total_jobs': Job.objects.filter(isOpen=True).count(),
+        'departments_count': Department.objects.count(),
+        'total_students': Student.objects.count(),
+    }
+
+    context = {
+        'available_jobs': available_jobs,
+        'stats': stats,
+    }
+
+    return render(request, 'job/landing.html', context)
 
 def register_view(request):
     departments = Department.objects.all()

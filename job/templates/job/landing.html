@@ -62,16 +62,16 @@
         <div class="container">
             <div class="row text-center">
                 <div class="col-md-3">
-                    <h2 class="text-primary">15+</h2>
+                    <h2 class="text-primary">{{ stats.departments_count }}+</h2>
                     <p>Campus Units</p>
                 </div>
                 <div class="col-md-3">
-                    <h2 class="text-primary">200+</h2>
+                    <h2 class="text-primary">{{ stats.total_students }}+</h2>
                     <p>Active Students</p>
                 </div>
                 <div class="col-md-3">
-                    <h2 class="text-primary">1-3</h2>
-                    <p>Hours Daily</p>
+                    <h2 class="text-primary">{{ stats.total_jobs }}</h2>
+                    <p>Available Jobs</p>
                 </div>
                 <div class="col-md-3">
                     <h2 class="text-primary">₦15K+</h2>
@@ -122,64 +122,39 @@
         <div class="container">
             <div class="text-center mb-5">
                 <h2>Available Jobs</h2>
-                <p>Different departments are hiring</p>
+                <p>Current openings from different departments</p>
             </div>
             <div class="row">
+                {% for job in available_jobs %}
                 <div class="col-lg-4 col-md-6 mb-3">
                     <div class="card">
                         <div class="card-body">
-                            <h5 class="card-title">Library</h5>
-                            <p class="card-text">Help students and organize books</p>
-                            <small class="text-muted">2-3 hours daily</small>
+                            <h5 class="card-title">{{ job.title }}</h5>
+                            <p class="card-text">{{ job.description|truncatewords:15 }}</p>
+                            <small class="text-muted">{{ job.department.name }}</small><br>
+                            <small class="text-muted">
+                                {% if job.morning_shift %}Morning {% endif %}
+                                {% if job.afternoon_shift %}Afternoon {% endif %}
+                                {% if job.evening_shift %}Evening {% endif %}
+                                {% if job.night_shift %}Night {% endif %}
+                                {% if not job.morning_shift and not job.afternoon_shift and not job.evening_shift and not job.night_shift %}
+                                    Flexible hours
+                                {% endif %}
+                            </small>
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-4 col-md-6 mb-3">
-                    <div class="card">
-                        <div class="card-body">
-                            <h5 class="card-title">Health Clinic</h5>
-                            <p class="card-text">Assist medical staff</p>
-                            <small class="text-muted">1-2 hours daily</small>
-                        </div>
-                    </div>
+                {% empty %}
+                <div class="col-12 text-center">
+                    <p class="text-muted">No jobs available at the moment. Please check back later.</p>
                 </div>
-                <div class="col-lg-4 col-md-6 mb-3">
-                    <div class="card">
-                        <div class="card-body">
-                            <h5 class="card-title">IT Support</h5>
-                            <p class="card-text">Help with computers</p>
-                            <small class="text-muted">2-3 hours daily</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 mb-3">
-                    <div class="card">
-                        <div class="card-body">
-                            <h5 class="card-title">Administration</h5>
-                            <p class="card-text">Office work and filing</p>
-                            <small class="text-muted">1-3 hours daily</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 mb-3">
-                    <div class="card">
-                        <div class="card-body">
-                            <h5 class="card-title">Maintenance</h5>
-                            <p class="card-text">Campus upkeep</p>
-                            <small class="text-muted">2-3 hours daily</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 mb-3">
-                    <div class="card">
-                        <div class="card-body">
-                            <h5 class="card-title">Security</h5>
-                            <p class="card-text">Monitor campus safety</p>
-                            <small class="text-muted">1-2 hours daily</small>
-                        </div>
-                    </div>
-                </div>
+                {% endfor %}
             </div>
+            {% if available_jobs %}
+            <div class="text-center mt-4">
+                <a href="{% url 'register' %}" class="btn btn-primary">View All Jobs</a>
+            </div>
+            {% endif %}
         </div>
     </section>
 
