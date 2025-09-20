@@ -7,224 +7,109 @@
     {% load static %}
     <link href="{% static 'job/css/bootstrap.min.css' %}" rel="stylesheet">
     <link href="{% static 'job/css/bootstrap-icons.css' %}" rel="stylesheet">
-    <style>
-        .auth-container {
-            min-height: 100vh;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        .auth-card {
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-            padding: 40px;
-            width: 100%;
-            max-width: 500px;
-        }
-        .auth-header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        .auth-header h2 {
-            color: #333;
-            margin-bottom: 10px;
-        }
-        .auth-header p {
-            color: #666;
-        }
-        .form-control {
-            border-radius: 10px;
-            border: 2px solid #e9ecef;
-            padding: 12px 15px;
-            margin-bottom: 15px;
-        }
-        .form-control:focus {
-            border-color: #667eea;
-            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
-        }
-        .btn-primary-custom {
-            background: linear-gradient(45deg, #667eea, #764ba2);
-            border: none;
-            border-radius: 10px;
-            padding: 12px 30px;
-            font-weight: 500;
-            width: 100%;
-            margin-top: 20px;
-        }
-        .btn-primary-custom:hover {
-            background: linear-gradient(45deg, #5a6fd8, #6a4190);
-            transform: translateY(-2px);
-        }
-        .form-floating > label {
-            color: #666;
-        }
-        .auth-links {
-            text-align: center;
-            margin-top: 20px;
-        }
-        .auth-links a {
-            color: #667eea;
-            text-decoration: none;
-        }
-        .auth-links a:hover {
-            text-decoration: underline;
-        }
-        .brand-logo {
-            color: #667eea;
-            font-size: 2rem;
-            margin-bottom: 20px;
-        }
-        .student-info {
-            background: #f8f9fa;
-            border-radius: 10px;
-            padding: 15px;
-            margin-bottom: 20px;
-        }
-        .student-info small {
-            color: #666;
-        }
-        .form-check-input:checked {
-            background-color: #667eea;
-            border-color: #667eea;
-        }
-        .alert-info {
-            border-radius: 10px;
-            border-color: #667eea;
-            background-color: rgba(102, 126, 234, 0.1);
-            color: #495057;
-        }
-    </style>
 </head>
 <body>
-    <div class="auth-container">
-        <div class="auth-card">
-            <div class="auth-header">
-                <i class="bi bi-building brand-logo"></i>
-                <h2>Create Your Account</h2>
-                <p>Join ADUSTECH Campus Jobs and start earning while you learn!</p>
-            </div>
-
-            <div class="alert alert-info">
-                <i class="bi bi-info-circle me-2"></i>
-                <strong>Student Registration:</strong> Use your university credentials to register for on-campus job opportunities.
-            </div>
-
-            {% if messages %}
-                {% for message in messages %}
-                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
-                        {{ message }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Register for ADUSTECH Campus Jobs</h3>
                     </div>
-                {% endfor %}
-            {% endif %}
+                    <div class="card-body">
+                        <div class="alert alert-info">
+                            <strong>Student Registration:</strong> Use your university credentials to register.
+                        </div>
 
-            <form method="post">
-                {% csrf_token %}
-                
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-floating mb-3">
-                            <input type="text" class="form-control" id="first_name" name="first_name" placeholder="First Name" required>
-                            <label for="first_name">First Name</label>
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+
+                        <form method="post">
+                            {% csrf_token %}
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="first_name" class="form-label">First Name</label>
+                                        <input type="text" class="form-control" id="first_name" name="first_name" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="last_name" class="form-label">Last Name</label>
+                                        <input type="text" class="form-control" id="last_name" name="last_name" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="registration_no" class="form-label">Registration No (e.g., UG18/COMS/1010)</label>
+                                <input type="text" class="form-control" id="registration_no" name="registration_no" pattern="^UG\d{2}/[A-Z]{4}/\d{4}$" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" name="phone" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="department" class="form-label">Department</label>
+                                <select class="form-control" id="department" name="department" required>
+                                    <option value="">Select Department</option>
+                                    {% for department in departments %}
+                                        <option value="{{ department.id }}">{{ department.name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="password1" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="password1" name="password1" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="password2" class="form-label">Confirm Password</label>
+                                <input type="password" class="form-control" id="password2" name="password2" required>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="terms" name="terms" required>
+                                <label class="form-check-label" for="terms">
+                                    I agree to the Terms of Service and Privacy Policy
+                                </label>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="notifications" name="notifications">
+                                <label class="form-check-label" for="notifications">
+                                    Send me notifications about new job opportunities
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100">Create Account</button>
+                        </form>
+
+                        <div class="text-center mt-3">
+                            <p class="mb-2">Already have an account? <a href="{% url 'login' %}">Sign in here</a></p>
+                            <p><a href="{% url 'landing' %}">← Back to Home</a></p>
                         </div>
                     </div>
-                    <div class="col-md-6">
-                        <div class="form-floating mb-3">
-                            <input type="text" class="form-control" id="last_name" name="last_name" placeholder="Last Name" required>
-                            <label for="last_name">Last Name</label>
-                        </div>
-                    </div>
                 </div>
-
-                <div class="form-floating mb-3">
-                    <input type="text" class="form-control" id="registration_no" name="registration_no" pattern="^UG\d{2}/[A-Z]{4}/\d{4}$" placeholder="Registration No" required>
-                    <label for="registration_no">Registration No (e.g., UG18/COMS/1010)</label>
-                </div>
-
-                <div class="form-floating mb-3">
-                    <input type="email" class="form-control" id="email" name="email" placeholder="Email" required>
-                    <label for="email">Email</label>
-                </div>
-
-                <div class="form-floating mb-3">
-                    <input type="tel" class="form-control" id="phone" name="phone" placeholder="Phone Number" required>
-                    <label for="phone">Phone Number</label>
-                </div>
-
-                <div class="form-floating mb-3">
-                    <select class="form-control" id="department" name="department" required>
-                        <option value="">Select Department</option>
-                        {% for department in departments %}
-                            <option value="{{ department.id }}">{{ department.name }}</option>
-                        {% endfor %}
-                    </select>
-                    <label for="department">Department</label>
-                </div>
-
-                <div class="form-floating mb-3">
-                    <input type="password" class="form-control" id="password1" name="password1" placeholder="Password" required>
-                    <label for="password1">Password</label>
-                </div>
-
-                <div class="form-floating mb-3">
-                    <input type="password" class="form-control" id="password2" name="password2" placeholder="Confirm Password" required>
-                    <label for="password2">Confirm Password</label>
-                </div>
-
-                <div class="form-check mb-3">
-                    <input class="form-check-input" type="checkbox" id="terms" name="terms" required>
-                    <label class="form-check-label" for="terms">
-                        I agree to the <a href="#" class="text-decoration-none">Terms of Service</a> and <a href="#" class="text-decoration-none">Privacy Policy</a>
-                    </label>
-                </div>
-
-                <div class="form-check mb-3">
-                    <input class="form-check-input" type="checkbox" id="notifications" name="notifications">
-                    <label class="form-check-label" for="notifications">
-                        Send me notifications about new job opportunities
-                    </label>
-                </div>
-
-                <button type="submit" class="btn btn-primary-custom">
-                    <i class="bi bi-person-plus me-2"></i>Create Account
-                </button>
-            </form>
-
-            <div class="auth-links">
-                <p class="mb-2">Already have an account? <a href="{% url 'login' %}">Sign in here</a></p>
-                <p><a href="{% url 'landing' %}">← Back to Home</a></p>
             </div>
         </div>
     </div>
 
     <script src="{% static 'job/js/bootstrap.bundle.min.js' %}"></script>
-    <script>
-        // Password confirmation validation
-        document.getElementById('password2').addEventListener('input', function() {
-            const password1 = document.getElementById('password1').value;
-            const password2 = this.value;
-            
-            if (password2 && password1 !== password2) {
-                this.setCustomValidity('Passwords do not match');
-            } else {
-                this.setCustomValidity('');
-            }
-        });
-
-        // Form validation
-        document.querySelector('form').addEventListener('submit', function(e) {
-            const password1 = document.getElementById('password1').value;
-            const password2 = document.getElementById('password2').value;
-            
-            if (password1 !== password2) {
-                e.preventDefault();
-                alert('Passwords do not match!');
-                return false;
-            }
-        });
-    </script>
 </body>
 </html>
